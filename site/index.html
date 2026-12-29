@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A reading app where you set the algorithm. An early prototype to try.">
+<meta property="og:title" content="Reader prototype">
+<meta property="og:description" content="A reading app where you set the algorithm. An early prototype to try.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reader prototype</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ff5a2c' stroke-width='9' stroke-dasharray='7.85 7.85' stroke-dashoffset='3.9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand long" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="8"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ff5a2c" stroke-width="8" stroke-dasharray="7.854 7.854" stroke-dashoffset="3.927"/></svg>Reader prototype</a>
+  <nav aria-label="Main"><a href="#/" data-nav="feed">Feed</a><a href="#/writers" data-nav="writers">Writers</a></nav>
+</header>
+
+<aside id="helm" aria-label="Steer your feed">
+  <div class="grip"><h2>Steer your feed</h2><button id="close-helm" type="button">Done</button></div>
+
+  <div id="recipes" class="recipes" role="group" aria-label="Recipes"></div>
+  <p id="sentence" class="sentence" aria-live="polite"></p>
+  <div id="recipe-tools" class="tools"></div>
+
+  <div id="sliders"></div>
+
+  <fieldset id="topics" class="words"></fieldset>
+
+  <fieldset><legend>Time I have</legend><div class="seg" id="time"></div></fieldset>
+  <fieldset><legend>Writers I don't follow</legend><div class="seg" id="newWriters"></div></fieldset>
+
+  <div id="switches"></div>
+
+  <fieldset id="mutes" class="words"></fieldset>
+
+  <p class="fine">This is a prototype. Nothing here costs money, and your settings stay in this browser. <button id="reset" type="button">Start over</button></p>
+</aside>
+
+<main>
+  <section id="feed">
+    <div id="shared" class="shared" hidden></div>
+    <div id="intro" class="intro" hidden></div>
+    <div class="head"><h1>Your feed</h1><button id="hidden-toggle" type="button" aria-expanded="false" aria-controls="hidden-list"></button></div>
+    <ul id="hidden-list" hidden></ul>
+    <button id="fresh" type="button" hidden></button>
+    <ol id="cards"></ol>
+    <p id="empty" hidden></p>
+    <button id="more" type="button" hidden>Show more</button>
+  </section>
+  <section id="writers" hidden></section>
+  <article id="post" hidden></article>
+</main>
+
+<button id="open-helm" type="button" aria-controls="helm" aria-expanded="false">Steer</button>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

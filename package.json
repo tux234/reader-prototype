@@ -1,0 +1,11 @@
+{
+  "name": "reader-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": { "refresh": "bun refresh.js" },
+  "dependencies": {
+    "entities": "9.0.0",
+    "fast-xml-parser": "5.12.1",
+    "sanitize-html": "2.18.2"
+  }
+}
